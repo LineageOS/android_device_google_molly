@@ -40,6 +40,7 @@ ifeq ($(HOST_OS),linux)
   endif
 endif
 WITH_DEXPREOPT_DEBUG_INFO := false
+DONT_DEXPREOPT_PREBUILTS := true
 
 # Graphics
 # CFLAGS: Disable Secure Discard
