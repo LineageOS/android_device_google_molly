@@ -1,0 +1,17 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on post-fs-data
+    # Disable the LED's "pulsing" value
+    write /sys/devices/platform/molly-led/pulsing 0
+
+on property:sys.molly.led.red=*
+    write /sys/devices/platform/molly-led/red ${sys.molly.led.red}
+
+on property:sys.molly.led.green=*
+    write /sys/devices/platform/molly-led/green ${sys.molly.led.green}
+
+on property:sys.molly.led.blue=*
+    write /sys/devices/platform/molly-led/blue ${sys.molly.led.blue}
