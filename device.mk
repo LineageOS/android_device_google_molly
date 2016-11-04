@@ -41,6 +41,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 $(call inherit-product, frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-heap.mk)
 
+# DRM - Widevine
+PRODUCT_PACKAGES += \
+    libshim_wvm
+
 # GL wrapper
 PRODUCT_PACKAGES += \
     libeglm
