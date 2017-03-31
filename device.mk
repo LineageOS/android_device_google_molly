@@ -25,7 +25,8 @@ USE_CUSTOM_AUDIO_POLICY := 1
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth@1.0-impl
+    android.hardware.bluetooth@1.0-impl \
+    libbt-vendor
 
 # Characteristics
 PRODUCT_CHARACTERISTICS := nosdcard,tv
