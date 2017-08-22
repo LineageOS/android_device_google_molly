@@ -146,6 +146,7 @@ PRODUCT_PACKAGES += \
     hostapd \
     libwpa_client \
     wificond \
+    wifilogd \
     wpa_supplicant
 
 PRODUCT_COPY_FILES += \
