@@ -123,7 +123,7 @@ on boot
 
 on fs
     mkdir /factory 0775 radio radio
-    mount_all /fstab.molly
+    mount_all /fstab.molly --early
 
     # We chown/chmod /factory because mount is run as root + defaults
     chown radio radio /factory
@@ -141,6 +141,14 @@ on fs
     # Permissions for HDMI-CEC
     chown system system /sys/devices/platform/tegra_cec/cec_logical_addr_config
     chmod 0660 /sys/devices/platform/tegra_cec/cec_logical_addr_config
+
+on late-fs
+    # Start services for bootanim
+    start servicemanager
+    start surfaceflinger
+    start bootanim
+    # Mount RW partitions which need run fsck
+    mount_all /fstab.molly --late
 
 service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
     -iwlan0 -Dnl80211 -c/data/misc/wifi/wpa_supplicant.conf \
