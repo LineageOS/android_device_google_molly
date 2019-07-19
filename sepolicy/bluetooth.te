@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Allow bluetooth to read a custom MAC address from /mnt/factory/<bluetooth>
+r_dir_file(bluetooth, factory_file)

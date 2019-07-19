@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# rebindEthernet - rebindEthernet which modifies /sys/bus/usb/drivers/smsc95xx/*
+type rebindEthernet, domain;
+type rebindEthernet_exec, exec_type, file_type;
+
+init_daemon_domain(rebindEthernet)
+
+allow rebindEthernet rebindEthernet_exec:file open;
+allow rebindEthernet shell_exec:file read;
+allow rebindEthernet sysfs_bus_usb:file write;

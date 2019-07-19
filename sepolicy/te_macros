@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# allow_use_phs(clientdomain)
+# Allow clientdomain to connect to PHS.
+define(`allow_use_phs', `
+allow $1 phsd_socket:dir r_dir_perms;
+allow $1 phsd_data:dir r_dir_perms;
+')

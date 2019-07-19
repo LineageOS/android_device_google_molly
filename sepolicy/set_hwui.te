@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type set_hwui, domain;
+type set_hwui_exec, exec_type, file_type;
+
+init_daemon_domain(set_hwui)
+unix_socket_connect(set_hwui, property, init)
+
+allow set_hwui hwui_prop:property_service set;
+allow set_hwui shell_exec:file read;
+allow set_hwui system_file:file execute_no_trans;
