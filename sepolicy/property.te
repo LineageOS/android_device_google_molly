@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# For ro.sf.lcd_density
+type surfaceflinger_prop, property_type;
+type thermal_prop, property_type;
+
+# For ro.hardware.gps
+type gpsd_prop, property_type;
+
+# For properties written by set_hwui_params.sh
+type hwui_prop, property_type;

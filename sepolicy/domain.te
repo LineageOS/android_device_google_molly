@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+r_dir_file(domain, sysfs_bus_usb)

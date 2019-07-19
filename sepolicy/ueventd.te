@@ -1,0 +1,22 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+#
+# uevent daemon
+#
+
+allow ueventd sysfs_sysedp:file rw_file_perms;
+allow ueventd sysfs_radio:file rw_file_perms;
+allow ueventd sysfs_gpio:file rw_file_perms;
+allow ueventd sysfs_bus_usb:file rw_file_perms;
+allow ueventd sysfs_pmic:{ file dir lnk_file } relabelto;
+allow ueventd sysfs_pmic:file rw_file_perms;
+allow ueventd sysfs_soc:{ file dir lnk_file } relabelto;
+allow ueventd sysfs_soc:file rw_file_perms;
+allow ueventd sysfs_thermal:file rw_file_perms;
+allow ueventd sysfs_nvi2c:file rw_file_perms;
+allow ueventd self:netlink_socket { write getattr setopt read bind create };
+allow ueventd system_file:file execute_no_trans;

@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow drmserver gpu_device:chr_file rw_file_perms;
+
+# tegra_sema
+allow drmserver video_device:chr_file { open read write ioctl };
