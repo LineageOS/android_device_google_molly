@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Allow wpa_supplicant to access symlinks created by wifi_loader
+allow wpa wifi_data_file:lnk_file { getattr read write };
+
+r_dir_file(wpa, factory_file)
