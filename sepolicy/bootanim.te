@@ -1,0 +1,14 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Need executable memory to have better performance
+allow bootanim self:process execmem;
+
+# tegra_sema
+allow bootanim video_device:chr_file { open read write ioctl };
+
+# com.nvidia.NvCPLSvc
+allow bootanim system_app_data_file:dir search;

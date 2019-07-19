@@ -1,0 +1,20 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow platform_app apk_data_file:dir { read open };
+allow platform_app phsd_data:sock_file { write };
+unix_socket_connect(platform_app, phsd, init)
+allow platform_app throughput_device:chr_file { open read write ioctl };
+
+# PHS
+unix_socket_connect(platform_app, phsd, ussrd)
+unix_socket_send(platform_app, phsd, ussrd)
+
+# tegra_sema
+allow platform_app video_device:chr_file { open read write ioctl };
+
+# com.nvidia.NvCPLSvc
+allow platform_app system_app_data_file:dir search;
