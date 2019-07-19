@@ -1,0 +1,30 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Allow gpsd to read/write sys GPIO interface
+allow gpsd sysfs_gpio:dir r_dir_perms;
+allow gpsd sysfs_gpio:{ file lnk_file } rw_file_perms;
+
+# Allow gpsd access to sysfs_wake_lock
+allow gpsd sysfs_wake_lock:file rw_file_perms;
+
+# Allow gpsd access to create and write to /data/gps/
+allow gpsd gps_data_file:dir create_dir_perms;
+
+# Allow gpsd write to properties
+allow gpsd gpsd_prop:property_service set;
+allow gpsd ctl_default_prop:property_service set;
+
+# Allow gpsd read and write system_server
+allow gpsd system_server:unix_stream_socket { read write };
+allow gpsd system_server:unix_dgram_socket { sendto };
+
+# Allow gpsd to talk to init via property socket
+unix_socket_connect(gpsd, property, init);
+
+# Perform binder IPC to system_server
+binder_call(gpsd, system_server);
+binder_use(gpsd);

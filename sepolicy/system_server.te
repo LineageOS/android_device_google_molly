@@ -1,0 +1,35 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Allow system_server read and write gps_data_file
+allow system_server gps_data_file:file create_file_perms;
+allow system_server gps_data_file:sock_file create_file_perms;
+allow system_server gps_data_file:dir rw_dir_perms;
+allow system_server gps_data_file:fifo_file create_file_perms;
+allow system_server gps_data_file:unix_dgram_socket { sendto };
+
+# pmqos control
+allow system_server pmqos_device:chr_file rw_file_perms;
+
+# i2c
+allow system_server sysfs_nvi2c:dir r_dir_perms;
+allow system_server sysfs_nvi2c:file rw_file_perms;
+allow system_server sysfs_nvi2c:lnk_file rw_file_perms;
+
+allow system_server proc_wmem_max_writable:file rw_file_perms;
+r_dir_file(system_server, factory_file)
+
+# phs
+allow_use_phs(system_server)
+
+# /dev/tegra-throughput
+allow system_server throughput_device:chr_file { open read write ioctl };
+
+allow system_server phsd_data:sock_file { write };
+
+# move app to sdcard
+allow system_server fuse:dir search;
+

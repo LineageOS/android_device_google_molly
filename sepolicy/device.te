@@ -1,0 +1,27 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# /dev/quadd
+type quadd_device, dev_type;
+
+# /dev/quadd_auth
+type quadd_auth_device, dev_type;
+
+# /dev/i2c*
+type i2c_device, dev_type;
+
+# Tsec device
+type tsec_device, dev_type;
+
+# /dev/tegra-throughput
+type throughput_device, dev_type;
+
+# /dev/constraint*
+type pmqos_device, dev_type;
+
+# factory block device mounted on /mnt/factory.
+type factory_block_device, dev_type;
+

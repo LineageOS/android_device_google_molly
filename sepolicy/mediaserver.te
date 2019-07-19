@@ -1,0 +1,43 @@
+#
+# SPDX-FileCopyrightText: 2014 NVIDIA CORPORATION
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Camera data files
+allow mediaserver nv_camera_data_file:dir create_dir_perms;
+allow mediaserver nv_camera_data_file:file create_file_perms;
+
+allow mediaserver self:netlink_kobject_uevent_socket create;
+allow mediaserver self:netlink_kobject_uevent_socket { read bind setopt };
+
+# Mediaserver searches through sysfs, so we need to allow it to search all dirs we retag
+r_dir_file(mediaserver, sysfs_thermal);
+
+# Allow mediaserver read and write access to system_server
+# It needs to access the sensors as video stabilization uses
+# the sensor data
+allow mediaserver system_server:unix_stream_socket { read write };
+
+# Perform binder IPC to system_server
+binder_call(mediaserver, system_server)
+binder_use(mediaserver)
+
+r_dir_file(mediaserver, factory_file)
+
+allow_use_phs(mediaserver)
+
+# allow shadercache toc file access
+allow mediaserver system_data_file:dir { create add_name open read write };
+allow mediaserver system_data_file:file { open lock };
+
+allow mediaserver system_prop:property_service set;
+
+# /dev/ttyACM2
+allow mediaserver radio_device:chr_file rw_file_perms;
+
+# com.nvidia.NvCPLSvc
+allow mediaserver system_app_data_file:dir search;
+
+allow mediaserver app_data_file:dir read;
+
