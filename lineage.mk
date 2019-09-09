@@ -6,6 +6,9 @@
 # Inherit common device specific configuration
 $(call inherit-product, device/google/molly/device.mk)
 
+# Inherit makefile to set shipping API level
+$(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_k.mk)
+
 # Inherit Google base ATV configuration
 $(call inherit-product, device/google/atv/products/atv_base.mk)
 
