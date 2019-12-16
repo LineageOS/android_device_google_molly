@@ -50,6 +50,9 @@ ro.hwui.texture_cache_size=48.0
 ## NVMM
 persist.tegra.nvmmlite=1
 
+## OMX
+persist.media.treble_omx=false
+
 ## Stagefright
 media.aac_51_output_enabled=true
 media.stagefright.cache-params=10240/20480/15
