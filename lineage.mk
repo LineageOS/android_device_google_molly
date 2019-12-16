@@ -10,7 +10,7 @@ $(call inherit-product, device/google/molly/device.mk)
 $(call inherit-product, device/google/atv/products/atv_base.mk)
 
 # Inherit common Lineage configuration for tablets
-$(call inherit-product, vendor/cm/config/common_full_tv.mk)
+$(call inherit-product, vendor/lineage/config/common_full_tv.mk)
 
 # Boot Animation
 TARGET_SCREEN_HEIGHT := 1080
