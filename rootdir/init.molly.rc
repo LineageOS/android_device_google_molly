@@ -131,12 +131,12 @@ on fs
 
     # Permissions for bluetooth
     setprop ro.bt.bdaddr_path "/sys/module/board_molly_mlan/parameters/btaddr"
-    chown bluetooth net_bt_stack ro.bt.bdaddr_path
-    chown bluetooth net_bt_stack /data/misc/bluetooth
+    chown bluetooth bluetooth ro.bt.bdaddr_path
+    chown bluetooth bluetooth /data/misc/bluetooth
     chmod 0660 /sys/class/rfkill/rfkill0/state
     chmod 0660 /sys/class/rfkill/rfkill0/type
-    chown bluetooth net_bt_stack /sys/class/rfkill/rfkill0/state
-    chown bluetooth net_bt_stack /sys/class/rfkill/rfkill0/type
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
 
     # Permissions for HDMI-CEC
     chown system system /sys/devices/platform/tegra_cec/cec_logical_addr_config
