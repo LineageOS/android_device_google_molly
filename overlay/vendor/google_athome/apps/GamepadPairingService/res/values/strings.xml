@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="controller_names" translatable="false">
+        <item>ASUS Gamepad</item>
+        <item>Nexus Remote</item>
+        <item>Gamepad</item>
+        <item>ADT-1 Gamepad</item>
+    </string-array>
+</resources>
