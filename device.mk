@@ -102,6 +102,7 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 PRODUCT_PACKAGES += \
     hostapd \
     libwpa_client \
+    wificond \
     wpa_supplicant
 
 PRODUCT_COPY_FILES += \
