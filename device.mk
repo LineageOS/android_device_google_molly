@@ -90,6 +90,10 @@ PRODUCT_PACKAGES += \
     init.molly.usb.rc \
     ueventd.molly.rc
 
+# RemovePackages
+PRODUCT_PACKAGES += \
+    RemovePackages
+
 # USB
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     persist.sys.usb.config=mtp
