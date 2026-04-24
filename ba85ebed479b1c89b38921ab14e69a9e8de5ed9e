@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e9a88c_b6306566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16185
+      },
+      "writtenOn": "2026-04-24T06:43:05Z",
+      "side": 1,
+      "message": "ugh, one went bad.\n\nWifi dual band was clearly meant for a diff commit",
+      "revId": "ba85ebed479b1c89b38921ab14e69a9e8de5ed9e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
