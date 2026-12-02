@@ -10,7 +10,7 @@
 #define BTM_DEF_LOCAL_NAME "Google ADT-1"
 #define BTA_DM_COD {0x20, BTM_COD_MAJOR_AUDIO, BTM_COD_MINOR_SET_TOP_BOX}
 
-#define BLE_VND_INCLUDED TRUE
+#define BLE_VND_INCLUDED FALSE
 
 // Turn off BLE_PRIVACY_SPT.  Remote reconnect fails on
 // often if this is enabled.
