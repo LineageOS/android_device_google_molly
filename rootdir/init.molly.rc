@@ -37,7 +37,6 @@ on post-fs-data
 
 on boot
     mount debugfs /sys/kernel/debug /sys/kernel/debug
-    chown system system /sys/kernel/debug/aahbt_input/enable_dpad
 
     # Set a higher min_free_kbytes (16MB) so smsc ethernet driver
     # doesn't drop packets when turbo mode is used
