@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Tegra Widevine plugin uses nvmap and the AVP channel
+allow mediadrmserver gpu_device:chr_file rw_file_perms;
+allow mediadrmserver video_device:chr_file rw_file_perms;
