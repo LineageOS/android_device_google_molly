@@ -81,6 +81,7 @@ struct powerhal_info {
     /* File descriptors used for hints and app profiles */
     struct {
         int interactive_max_cpus;
+        int interactive_min_cpus;
     } fds;
 
 };

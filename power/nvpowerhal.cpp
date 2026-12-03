@@ -180,6 +180,7 @@ void common_power_open(struct powerhal_info *pInfo)
 
     // Initialize fds
     pInfo->fds.interactive_max_cpus = -1;
+    pInfo->fds.interactive_min_cpus = -1;
 
     free(buf);
 }
@@ -239,6 +240,19 @@ void common_power_set_interactive(__attribute__ ((unused)) struct power_module *
     if (on == 0)
         pInfo->fds.interactive_max_cpus =
                 pInfo->mTimeoutPoker->requestPmQos("/dev/max_online_cpus", 4);
+
+    if (pInfo->fds.interactive_min_cpus >= 0) {
+        close(pInfo->fds.interactive_min_cpus);
+        pInfo->fds.interactive_min_cpus = -1;
+    }
+
+    // Keep a second core online while interactive. SurfaceFlinger and the
+    // GL driver threads it spawns run SCHED_FIFO and can spin for a second
+    // waiting on the GPU; with cpuquiet down to one core that starves every
+    // other task, including the cpuquiet worker that would add a core.
+    if (on != 0)
+        pInfo->fds.interactive_min_cpus =
+                pInfo->mTimeoutPoker->requestPmQos("/dev/min_online_cpus", 2);
 }
 
 void common_power_hint(__attribute__ ((unused)) struct power_module *module,
