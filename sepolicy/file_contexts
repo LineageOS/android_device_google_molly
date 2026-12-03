@@ -134,3 +134,6 @@
 
 # tee
 /data/tf(/.*)?                                      u:object_r:tee_data_file:s0
+
+# Tegra fuse parameters (chip id/rev, GPU config) read by EGL and codecs
+/sys/module/tegra_fuse/parameters/.*	u:object_r:sysfs_tegra_fuse:s0

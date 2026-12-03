@@ -5,3 +5,7 @@
 #
 
 r_dir_file(domain, sysfs_bus_usb)
+
+# The Tegra GL driver reads chip id/rev and GPU pipe counts in every
+# process that creates a context; without them context init hangs the GPU.
+allow domain sysfs_tegra_fuse:file r_file_perms;
