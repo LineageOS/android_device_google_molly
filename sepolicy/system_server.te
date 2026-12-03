@@ -38,3 +38,7 @@ allow system_server led_device:chr_file r_file_perms;
 
 # HWUI
 allow system_server hwui_prop:file r_file_perms;
+
+# TWRP leaves unlabeled files in /cache/recovery that RecoverySystem cleans up,
+# and the /cache restorecon_last digest keeps init from relabeling them
+allow system_server unlabeled:file unlink;
