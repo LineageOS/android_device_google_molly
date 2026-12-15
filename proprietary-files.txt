@@ -95,7 +95,10 @@ vendor/lib/drm/libdrmwvmplugin.so|6df52fb05bc826b8a61992a9488c8cbaf2dc66e7
 vendor/lib/libWVStreamControlAPI_L1.so|6b28492ac55b9a3d86993343cf2c8b55240b3420
 vendor/lib/libwvdrm_L1.so|3eaf8ed1cb337608a1ccdb80d2c95804e7aea323
 vendor/lib/libwvm.so|1efe6b18a8aaee269d2f8d89975023221fb71918
-vendor/lib/mediadrm/libwvdrmengine.so|c080debc49adc8be1772186add89c1ff2ac009e5
+vendor/lib/mediadrm/libwvdrmengine.so|c080debc49adc8be1772186add89c1ff2ac009e5|efbc0330fca1045831486b69d91c67e7d46d4c7b
+
+# Widevine protobuf - from samsung klte G900FXXU1CSA1
+lib/libprotobuf-cpp-full.so:vendor/lib/libprotobuf-cpp-full-v23.so|b16f9545bd719238d2eb9badcbd4391013b7af5a|29a7377e1d2741d1074156ad54e2cd2c51744898
 
 # Remote Apps - from fugu 7.1.2 (N2G48C, Aug 2017)
 -priv-app/GamepadPairingService/GamepadPairingService.apk|bfa45b41ecdb35beb76027a3502e70ce8251aecc
