@@ -17,3 +17,10 @@ LOCAL_SRC_FILES := atomic_shim.c
 LOCAL_MODULE := libshim_atomic
 LOCAL_MODULE_TAGS := optional
 include $(BUILD_SHARED_LIBRARY)
+
+# Stand-in for the stock libnvcpl
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := nvcpl.c
+LOCAL_MODULE := libnvcpl
+LOCAL_MODULE_TAGS := optional
+include $(BUILD_SHARED_LIBRARY)

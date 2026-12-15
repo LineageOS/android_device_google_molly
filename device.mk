@@ -70,6 +70,7 @@ PRODUCT_PACKAGES += \
 
 # Shims
 PRODUCT_PACKAGES += \
+    libnvcpl \
     libshim_atomic
 
 # HDMI CEC
