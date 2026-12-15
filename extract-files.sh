@@ -49,6 +49,12 @@ function blob_fixup() {
         lib/libEGL_tegra_impl.so)
             sed -i -e 's/NvOsLibraryLoad/molly_m_libload/g' -e 's/libnvos\.so/libeglm.so/g' "${2}"
             ;;
+        vendor/lib/libprotobuf-cpp-full-v23.so)
+            "${PATCHELF_0_18}" --set-soname libprotobuf-cpp-full-v23.so "${2}"
+            ;;
+        vendor/lib/mediadrm/libwvdrmengine.so)
+            "${PATCHELF_0_18}" --replace-needed libprotobuf-cpp-lite.so libprotobuf-cpp-full-v23.so "${2}"
+            ;;
     esac
 }
 
