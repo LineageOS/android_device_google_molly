@@ -46,7 +46,6 @@ lib/libnvavp.so
 lib/libnvblit.so
 lib/libnvcapclk.so
 lib/libnvcms.so
-lib/libnvcpl.so
 lib/libnvddk_2d.so
 lib/libnvddk_2d_v2.so
 lib/libnvfusebypass.so
