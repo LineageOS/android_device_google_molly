@@ -14,9 +14,6 @@ on init
     symlink /sdcard /storage/sdcard0
 
 on post-fs
-    # Enable mlan once /system/vendor/firmware is available
-    write /sys/board_properties/mlan/enable 1
-
     # Allow writing to the kernel trace log
     chmod 0222 /sys/kernel/debug/tracing/trace_marker
 
@@ -121,9 +118,8 @@ on boot
     # nvdps
     chown system system /sys/class/graphics/fb0/device/nvdps
 
-    # Default Read Ahead value for sdcards
+    # Default Read Ahead value for eMMC
     write /sys/block/mmcblk0/queue/read_ahead_kb 2048
-    write /sys/block/mmcblk1/queue/read_ahead_kb 2048
 
 on fs
     mkdir /factory 0775 radio radio
@@ -171,12 +167,6 @@ service wpa_supplicant /system/bin/wpa_supplicant \
     #   group wifi inet keystore
     class main
     socket wpa_wlan0 dgram 660 wifi wifi
-    disabled
-    oneshot
-
-service bugreport /system/bin/dumpstate -d -p -B \
-        -o /data/data/com.android.shell/files/bugreports/bugreport
-    class main
     disabled
     oneshot
 
