@@ -42,15 +42,21 @@ if [ -z "$SRC" ]; then
     SRC=adb
 fi
 
+PATCHELF_0_18="${PATCHELF_0_18:-patchelf}"
+
+function blob_fixup() {
+    case "${1}" in
+        lib/libEGL_tegra_impl.so)
+            sed -i -e 's/NvOsLibraryLoad/molly_m_libload/g' -e 's/libnvos\.so/libeglm.so/g' "${2}"
+            ;;
+    esac
+}
+
 # Initialize the helper
 setup_vendor "$DEVICE" "$VENDOR" "$LINEAGE_ROOT" false "$CLEAN_VENDOR"
 
 extract "$MY_DIR"/proprietary-files.txt "$SRC" ${KANG} --section "${SECTION}"
 
 BLOB_ROOT="$LINEAGE_ROOT"/vendor/"$VENDOR"/"$DEVICE"/proprietary
-
-# libEGL_tegra_impls.so changes to use libeglm.so
-sed -i 's/NvOsLibraryLoad/molly_m_libload/g' "${BLOB_ROOT}"/lib/libEGL_tegra_impl.so
-sed -i 's/libnvos\.so/libeglm.so/g' "${BLOB_ROOT}"/lib/libEGL_tegra_impl.so
 
 "$MY_DIR"/setup-makefiles.sh
