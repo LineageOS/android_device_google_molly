@@ -76,7 +76,6 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.molly
 BOARD_SEPOLICY_DIRS := $(DEVICE_PATH)/sepolicy
 
 # Wi-Fi
-BOARD_HAVE_MARVELL_WIFI          := true
 BOARD_HOSTAPD_DRIVER             := NL80211
 BOARD_HOSTAPD_PRIVATE_LIB        := lib_driver_cmd_mrvl
 BOARD_WLAN_DEVICE                := mrvl
