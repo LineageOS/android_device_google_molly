@@ -6,7 +6,6 @@
 ## All blobs from this list, unless pinned and noted as otherwise,
 ## are from molly-user 5.0.2 LRX22G 1649326 release-keys.
 
--app/LeanbackIme/LeanbackIme.apk
 -app/TungstenLEDService/TungstenLEDService.apk
 bin/nvcgcserver
 bin/tf_daemon
@@ -34,8 +33,6 @@ lib/libEGL_tegra_impl.so|ed1c9c52be3c2ca4de71000b5eb5e546dd00985b
 lib/libGLESv1_CM_tegra_impl.so
 lib/libGLESv2_tegra_impl.so
 lib/libardrv_dynamic.so
-lib/libatv_uinputbridge.so
-lib/libatv_uinputbridge.so:priv-app/AtvRemoteService/lib/arm/libatv_uinputbridge.so
 lib/libaudioavp.so
 lib/libcgdrv.so
 lib/libcplconnectclient.so
@@ -87,9 +84,6 @@ lib/libtf_crypto_sst.so
 lib/libtsec_wrapper.so
 lib/libtsechdcp.so
 lib/libtungsten_led.so
--priv-app/AtvRemoteService/AtvRemoteService.apk
--priv-app/RemoteControlService/RemoteControlService.apk
--priv-app/TV/TV.apk
 vendor/firmware/mrvl/sd8797_uapsta.bin
 vendor/firmware/mrvl/txpower_JP.bin
 vendor/firmware/mrvl/txpower_US.bin
@@ -103,10 +97,10 @@ vendor/lib/libwvdrm_L1.so|3eaf8ed1cb337608a1ccdb80d2c95804e7aea323
 vendor/lib/libwvm.so|1efe6b18a8aaee269d2f8d89975023221fb71918
 vendor/lib/mediadrm/libwvdrmengine.so|c080debc49adc8be1772186add89c1ff2ac009e5
 
-# Launcher - from Play Store
--priv-app/LeanbackLauncher/LeanbackLauncher.apk|1cd711f8a2ca04098aeaf4ce17a6aa19eec69e1f
-
 # Remote Apps - from fugu 7.1.2 (N2G48C, Aug 2017)
 -priv-app/GamepadPairingService/GamepadPairingService.apk|bfa45b41ecdb35beb76027a3502e70ce8251aecc
--priv-app/GlobalKeyInterceptor/GlobalKeyInterceptor.apk|2bd0a51512bdfccfd1cd321ae34a0ceffa24395e
+
+# Remote Apps - from fugu 8.0.0 (OPR2.170623.027)
+-priv-app/GlobalKeyInterceptor/GlobalKeyInterceptor.apk|c5611e055318c3f4951305ea3c4097cb5cace436
+-priv-app/RemoteControlService/RemoteControlService.apk|d803f76d8971beed1ce7b58f8cdaffbd36c0cfda
 -priv-app/Overscan/Overscan.apk|5bda04b95e730c7a7d9c7059e1551176d6493a41
