@@ -32,8 +32,8 @@ static void molly_power_hint(struct power_module *module, power_hint_t hint,
     common_power_hint(module, pInfo, hint, data);
 }
 
-static int molly_power_open(__attribute__ ((unused)) const hw_module_t *module, const char *name,
-                          __attribute__ ((unused)) hw_device_t **device)
+static int molly_power_open(const hw_module_t *module, const char *name,
+                          hw_device_t **device)
 {
     if (strcmp(name, POWER_HARDWARE_MODULE_ID))
         return -EINVAL;
@@ -43,6 +43,9 @@ static int molly_power_open(__attribute__ ((unused)) const hw_module_t *module, 
 
         common_power_open(pInfo);
     }
+
+    // The passthrough HIDL HAL uses what open() returns as the module.
+    *device = (hw_device_t *)module;
 
     return 0;
 }
