@@ -76,6 +76,10 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.molly
 # SELinux
 BOARD_SEPOLICY_DIRS := $(DEVICE_PATH)/sepolicy
 
+# Shims
+TARGET_LD_SHIM_LIBS := \
+    /system/lib/hw/gralloc.tegra4.so|libshim_atomic.so:/system/lib/hw/hwcomposer.tegra4.so|libshim_atomic.so:/system/vendor/lib/mediadrm/libDxModularPluginNv.so|libshim_atomic.so
+
 # Wi-Fi
 BOARD_HOSTAPD_DRIVER             := NL80211
 BOARD_HOSTAPD_PRIVATE_LIB        := lib_driver_cmd_mrvl

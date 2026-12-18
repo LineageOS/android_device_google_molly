@@ -11,3 +11,9 @@ LOCAL_SRC_FILES := libeglm.c
 LOCAL_MODULE := libeglm
 LOCAL_MODULE_TAGS := optional
 include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := atomic_shim.c
+LOCAL_MODULE := libshim_atomic
+LOCAL_MODULE_TAGS := optional
+include $(BUILD_SHARED_LIBRARY)
