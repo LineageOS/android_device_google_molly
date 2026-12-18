@@ -402,7 +402,7 @@ void AudioOutput::processOneChunk(const uint8_t* data, size_t len,
 
 }
 
-void AudioOutput::doPCMWrite(const uint8_t* data, size_t len, audio_format_t format) {
+void AudioOutput::doPCMWrite(const uint8_t* data, size_t len, audio_format_t format __unused) {
     if (len == 0 || hasFatalError())
         return;
 
