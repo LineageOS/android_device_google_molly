@@ -68,6 +68,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libeglm
 
+# Shims
+PRODUCT_PACKAGES += \
+    libshim_atomic
+
 # HDMI CEC
 PRODUCT_PACKAGES += \
     android.hardware.tv.cec@1.0-impl
