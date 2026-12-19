@@ -82,7 +82,7 @@ TARGET_RECOVERY_DENSITY := hdpi
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.molly
 
 # SELinux
-BOARD_SEPOLICY_DIRS := $(DEVICE_PATH)/sepolicy
+#BOARD_SEPOLICY_DIRS := $(DEVICE_PATH)/sepolicy  # TMP: first boot, sepolicy reworked later
 
 # Shims
 TARGET_LD_SHIM_LIBS := \
